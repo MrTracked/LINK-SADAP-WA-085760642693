@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pembayaran Hacker</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #000;
+        color: #0f0;
+        font-family: "Courier New", monospace;
+        text-align: center;
+    }
+
+    .container {
+        padding: 40px 20px;
+    }
+
+    button {
+        background: #000;
+        border: 2px solid #0f0;
+        color: #0f0;
+        padding: 12px 24px;
+        margin-top: 20px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #0f0;
+        color: #000;
+    }
+
+    #qrisBox {
+        display: none;
+        margin-top: 25px;
+    }
+
+    #qrisBox img {
+        width: 260px;
+        border: 2px solid #0f0;
+    }
+
+    #catatan {
+        margin-top: 12px;
+        font-size: 14px;
+        color: #0f0;
+    }
+
+    #loading {
+        display: none;
+        margin-top: 15px;
+        font-size: 16px;
+    }
+
+    .bottom-text {
+        position: fixed;
+        bottom: 20px;
+        width: 100%;
+        left: 0;
+        font-size: 16px;
+        color: #0f0;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1 style="color:#0f0;">PAYMENT GATEWAY</h1>
+
+    <button onclick="tampilQR()">Tampilkan QRIS Pembayaran</button>
+
+    <div id="qrisBox">
+        <img src="qris.png" alt="QRIS Pembayaran">
+        <div id="catatan">Selesaikan pembayaran untuk lanjut ke link selanjutnya.</div>
+    </div>
+
+    <button onclick="selanjutnya()">Selanjutnya</button>
+
+    <div id="loading">Loading...</div>
+</div>
+
+<div class="bottom-text">
+    sedang<br>WA : 085760642693
+</div>
+
+<script>
+function tampilQR() {
+    document.getElementById("qrisBox").style.display = "block";
+}
+
+function selanjutnya() {
+    const load = document.getElementById("loading");
+    load.style.display = "block";
+    setTimeout(() => {
+        load.innerHTML = "Masih loading...";
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
